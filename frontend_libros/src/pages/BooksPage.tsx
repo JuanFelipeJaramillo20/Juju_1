@@ -40,25 +40,6 @@ export function BooksPage(): JSX.Element {
     await loadBooks();
   }
 
-  async function handleCreateBook(e: FormEvent): Promise<void> {
-    e.preventDefault();
-    if (!newTitle || !newAuthor || !newYear) return;
-    try {
-      await api.createBook({
-        title: newTitle,
-        author: newAuthor,
-        publishedYear: Number(newYear),
-      });
-      setNewTitle('');
-      setNewAuthor('');
-      setNewYear('');
-      await loadBooks();
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Error';
-      setError(message);
-    }
-  }
-
   async function handleDelete(id: number): Promise<void> {
     if (!confirm('¿Eliminar este libro?')) return;
     try {
