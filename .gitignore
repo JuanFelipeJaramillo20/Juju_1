@@ -1,0 +1,95 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+############################
+# Node / TypeScript (root, backend, frontend)
+############################
+
+# Dependencias
+node_modules/
+*/node_modules/
+
+# Builds / output
+dist/
+*/dist/
+build/
+*/build/
+
+# Archivos de tipos generados
+*.tsbuildinfo
+
+############################
+# Logs
+############################
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+############################
+# Entornos / secretos
+############################
+
+# Archivos .env en cualquier carpeta
+.env
+.env.*
+*/.env
+*/.env.*
+
+# Puedes tener versiones de ejemplo:
+# !.env.example
+# !backend/.env.example
+# !frontend/.env.example
+
+############################
+# Test / coverage
+############################
+
+coverage/
+*/coverage/
+.jest/
+*.lcov
+
+############################
+# Editor / SO
+############################
+
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+############################
+# Docker / datos locales
+############################
+
+# Volúmenes locales de DB u otros
+db_data/
+docker-data/
