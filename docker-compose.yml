@@ -1,0 +1,53 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: libros_db
+    restart: unless-stopped
+    env_file:
+      - ./backend_libros/.env
+    # NO usaremos environment aquí; con env_file basta
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  api:
+    build:
+      context: ./backend_libros
+      dockerfile: Dockerfile
+    container_name: libros_api
+    restart: unless-stopped
+    env_file:
+      - ./backend_libros/.env
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+    command: ["npm", "start"]
+
+  frontend:
+    build:
+      context: ./frontend_libros
+      dockerfile: Dockerfile
+    container_name: libros_frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:3000/api/v1
+    networks:
+      - app-network
+
+networks:
+  app-network:
+
+volumes:
+  db_data:

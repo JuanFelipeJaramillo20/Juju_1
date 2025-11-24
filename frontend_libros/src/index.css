@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+a {
+  color: #93c5fd;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+header {
+  background: #020617;
+  border-bottom: 1px solid #1f2937;
+}
+
+header nav a {
+  margin-right: 0.75rem;
+}
+
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem 3rem;
+}
+
+.card {
+  background: #020617;
+  border-radius: 0.75rem;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 20px 25px -20px rgba(15, 23, 42, 0.9);
+  border: 1px solid #1f2937;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+}
+
+form {
+  margin-bottom: 1rem;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'] {
+  border-radius: 0.5rem;
+  border: 1px solid #4b5563;
+  padding: 0.35rem 0.6rem;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+button {
+  border-radius: 9999px;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+li {
+  background: #020617;
+  border-radius: 0.5rem;
+  border: 1px solid #1f2937;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-error {
+  color: #fca5a5;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.auth-container {
+  max-width: 420px;
+  margin: 2rem auto;
+}
